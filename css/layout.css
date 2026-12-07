@@ -378,9 +378,8 @@ html { scroll-padding-top: 74px; -webkit-text-size-adjust:100%; text-size-adjust
 
 .hero .motto { font: italic 400 clamp(17px, 2vw, 23px)/1.5 var(--ui); }
 
-/* Explicit contact link and icon visibility. */
-.contact .social-links { visibility: visible; opacity: 1; }
-.contact .social-links a { color: var(--gold); visibility: visible; opacity: 1; }
+/* Contact icons inherit section visibility. */
+.contact .social-links a { color: var(--gold); }
 .contact .social-links svg { display: block; width: 24px; height: 24px; flex: none; }
 .contact .social-links a:hover, .contact .social-links a:focus-visible { color: #f4f0e8; }
 

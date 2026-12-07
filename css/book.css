@@ -2,14 +2,14 @@
 html.book-mode { --book-width:100vw; --book-height:100dvh; --book-header:74px; --book-bottom:calc(52px + env(safe-area-inset-bottom,0px)); overflow:hidden; }
 html.book-mode body { height:var(--book-height); overflow:hidden; overscroll-behavior:none; }
 html.book-mode main { position:relative; display:block; width:100%; height:var(--book-height); overflow:clip; touch-action:pan-y pinch-zoom; }
-html.book-mode main > section { position:absolute; inset:auto 0 auto; top:var(--book-header); width:100%; height:auto; max-height:none; margin:0; visibility:hidden; transform:none; translate:0 var(--book-shift,0px); clip-path:inset(var(--book-clip-top,0px) 0 var(--book-clip-bottom,0px) 0); }
-html.book-mode main > section.book-visible { visibility:visible; }
+html.book-mode main > section { position:absolute; inset:auto 0 auto; top:var(--book-header); width:100%; height:auto; max-height:none; margin:0; visibility:hidden; opacity:0; pointer-events:none; transform:none; translate:0 var(--book-shift,0px); clip-path:inset(var(--book-clip-top,0px) 0 var(--book-clip-bottom,0px) 0); }
+html.book-mode main > section.book-visible { visibility:visible; opacity:1; pointer-events:auto; }
 html.book-mode main > section.section { min-height:calc(var(--book-height) - var(--book-header) - var(--book-bottom)); }
 html.book-mode main > section.section > .inner { flex-shrink:0; }
 html.book-mode.intro-enabled main > section.hero { top:0; height:var(--book-height); min-height:0; }
 html.book-mode main > section.hero .hero-secondary { visibility:hidden; pointer-events:none; }
 html.book-mode main > section.contact footer { flex:none; margin-inline:calc(-1 * var(--book-section-gutter,7vw)); margin-bottom:-12px; }
-html.book-mode main > section.book-ghost { visibility:visible; pointer-events:none; z-index:2; }
+html.book-mode main > section.book-ghost { visibility:visible; opacity:1; pointer-events:none; z-index:2; }
 html.book-mode .section-nav { position:fixed; z-index:20; left:50%; bottom:calc(8px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%); display:flex; flex-direction:row; align-items:center; width:176px; height:44px; color:var(--gold); isolation:isolate; --section-nav-surface:rgba(23,22,20,.82); }
 html.book-mode .section-nav::before { content:""; position:absolute; inset:0; border:1px solid currentColor; border-radius:3px; background:var(--section-nav-surface); pointer-events:none; }
 html.book-mode .section-nav.on-light { color:var(--gold-on-light); --section-nav-surface:rgba(245,242,237,.82); }
