@@ -1285,17 +1285,3 @@ footer .rights { font-size:10.08px; color:inherit; }
 
 /* About label navigates; right-hand summary arrow toggles submenu. */
 #navigation summary > .menu-section-link { flex:1; min-width:0; align-self:stretch; color:inherit; }
-
-/* Section navigation D — one transparent frame, two separators, four touch targets. */
-.section-nav { position:fixed; z-index:20; right:env(safe-area-inset-right,0px); bottom:calc(12px + env(safe-area-inset-bottom,0px) + var(--section-nav-offset,0px)); width:44px; display:flex; flex-direction:column; align-items:stretch; color:var(--gold); isolation:isolate; --section-nav-surface:rgba(23,22,20,.82); --section-nav-target:clamp(32px,calc(var(--section-nav-available,176px) / 4),44px); }
-.section-nav::before { content:""; position:absolute; inset:0 0 0 12px; border:1px solid currentColor; border-radius:3px; background:var(--section-nav-surface); pointer-events:none; }
-.section-nav.on-light { color:var(--gold-on-light); --section-nav-surface:rgba(245,242,237,.82); }
-.section-nav[hidden] { display:none; }
-.section-nav button { position:relative; flex:none; width:100%; height:var(--section-nav-target); padding:0 0 0 12px; border:0; display:grid; place-items:center; background:transparent; color:inherit; cursor:pointer; touch-action:manipulation; }
-.section-nav button svg { display:block; width:20px; height:20px; stroke-width:1.55; stroke-linecap:round; stroke-linejoin:round; }
-.section-nav button:is(:first-child,:nth-child(3))::after { content:""; position:absolute; left:16px; right:4px; bottom:0; border-bottom:1px solid currentColor; opacity:.5; pointer-events:none; }
-.section-nav button:disabled svg { opacity:.28; }
-.section-nav button:disabled { cursor:default; }
-.section-nav button:focus-visible { outline:2px solid currentColor; outline-offset:1px; border-radius:3px; }
-@media (hover:hover) { .section-nav button:not(:disabled):hover svg { opacity:.65; } }
-@media(max-width:749px) { main > section.section,footer { padding-right:max(7%,56px); } }

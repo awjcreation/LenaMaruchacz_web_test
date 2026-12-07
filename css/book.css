@@ -1,0 +1,39 @@
+/* Horizontal book experiment: one reading column per viewport. */
+html.book-mode { --book-width:100vw; --book-height:100dvh; --book-top:98px; --book-bottom:calc(64px + env(safe-area-inset-bottom,0px)); --book-gutter:max(7vw,calc((var(--book-width) - 900px) / 2)); --book-column:calc(var(--book-width) - 2 * var(--book-gutter)); overflow:hidden; }
+html.book-mode body { height:var(--book-height); overflow:hidden; overscroll-behavior:none; }
+html.book-mode main { position:relative; display:flex; flex-direction:row; align-items:stretch; width:100%; height:var(--book-height); overflow:hidden; scroll-behavior:auto; touch-action:pan-y pinch-zoom; }
+html.book-mode main > section { position:relative; flex:0 0 var(--book-span,var(--book-width)); width:var(--book-span,var(--book-width)); height:var(--book-height); min-height:0; max-height:none; margin:0; border-bottom:0; overflow:hidden; }
+html.book-mode.intro-enabled main > section.hero { width:var(--book-width); height:var(--book-height); min-height:0; flex-basis:var(--book-width); padding:0; }
+html.book-mode main > section.hero .hero-secondary { visibility:hidden; pointer-events:none; }
+html.book-mode main > section.section { display:block; padding:var(--book-top) var(--book-gutter) var(--book-bottom); }
+html.book-mode main > section.section > .inner { display:block; position:static; width:var(--book-column); max-width:none; height:calc(var(--book-height) - var(--book-top) - var(--book-bottom)); margin:0; padding:0; column-width:var(--book-column); column-count:1; column-gap:calc(2 * var(--book-gutter)); column-fill:auto; overflow:visible; }
+html.book-mode main > section.section > .inner > div,
+html.book-mode main > section.section :is(.about-copy,.biography-copy,.editorial-list,.recordings,.lm-content,.lm-year-events,.download-links) { display:block; width:auto; max-width:none; height:auto; min-height:0; margin-inline:0; }
+html.book-mode main > section.section .section-title { break-after:avoid-column; margin-bottom:18px; }
+html.book-mode main > section.section :is(.editorial-entry,.portfolio-item,.lm-event,.utility-action,.social-links,.about-film,.contact-detail,.usage-terms) { break-inside:avoid-column; }
+html.book-mode main > section.section .editorial-entry { margin-bottom:var(--entry-gap); }
+html.book-mode main > section.section :is(p,li) { orphans:2; widows:2; }
+html.book-mode main > section.section :is(img,picture,video) { max-width:100%; }
+html.book-mode main > section.section :is(.about-portrait,.biography-portrait) { width:auto; max-width:100%; max-height:calc((var(--book-height) - var(--book-top) - var(--book-bottom)) * .45); height:auto; object-fit:contain; margin:0 auto 20px; break-inside:avoid-column; }
+html.book-mode main > section.section .video-thumb { width:100%; max-height:calc((var(--book-height) - var(--book-top) - var(--book-bottom)) * .42); object-fit:contain; }
+html.book-mode main > section.section .portfolio-item { padding:0 0 24px; }
+html.book-mode main > section.section .lm-year[open] { display:contents; }
+html.book-mode main > section.section .lm-year > summary { break-after:avoid-column; }
+html.book-mode main > section.section .lm-year-events { padding-bottom:16px; }
+html.book-mode main > section.section .download-links > * { margin-bottom:12px; }
+html.book-mode main > section.section .usage-terms { margin-top:20px; }
+html.book-mode main > section.contact .inner > div { max-width:440px; margin-inline:auto; }
+html.book-mode main > section.contact .social-links { margin:12px 0; padding-top:0; }
+html.book-mode main > section.contact footer { min-height:0; padding:10px 0; background:transparent; break-inside:avoid-column; }
+html.book-mode .section-nav { position:fixed; z-index:20; left:50%; bottom:calc(8px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%); display:flex; flex-direction:row; align-items:center; width:176px; height:44px; color:var(--gold); isolation:isolate; --section-nav-surface:rgba(23,22,20,.82); }
+html.book-mode .section-nav::before { content:""; position:absolute; inset:0; border:1px solid currentColor; border-radius:3px; background:var(--section-nav-surface); pointer-events:none; }
+html.book-mode .section-nav.on-light { color:var(--gold-on-light); --section-nav-surface:rgba(245,242,237,.82); }
+html.book-mode .section-nav[hidden] { display:none; }
+html.book-mode .section-nav button { position:relative; flex:0 0 44px; width:44px; height:44px; padding:0; border:0; display:grid; place-items:center; background:transparent; color:inherit; cursor:pointer; touch-action:manipulation; }
+html.book-mode .section-nav button svg { display:block; width:20px; height:20px; stroke-width:1.55; stroke-linecap:round; stroke-linejoin:round; }
+html.book-mode .section-nav button:is(:first-child,:nth-child(3))::after { content:""; position:absolute; right:0; top:7px; bottom:7px; border-right:1px solid currentColor; opacity:.5; pointer-events:none; }
+html.book-mode .section-nav button:disabled { cursor:default; }
+html.book-mode .section-nav button:disabled svg { opacity:.28; }
+html.book-mode .section-nav button:focus-visible { outline:2px solid currentColor; outline-offset:1px; border-radius:3px; }
+@media(hover:hover) { html.book-mode .section-nav button:not(:disabled):hover svg { opacity:.65; } }
+@media(max-height:500px) { html.book-mode { --book-top:78px; --book-bottom:calc(56px + env(safe-area-inset-bottom,0px)); } html.book-mode main > section.section .section-title { font-size:clamp(22px,5vw,36px); margin-bottom:10px; } }
